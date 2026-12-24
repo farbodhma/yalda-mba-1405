@@ -1101,9 +1101,13 @@
               <button type="submit" class="btn primary" id="submitYalda">
                 ثبت اطلاعات
               </button>
-              <p id="regMessage" role="status" aria-live="polite"></p>
             </div>
           </form>
+          <dialog id="regDialog" class="regdialog" aria-labelledby="regDialogTitle" aria-describedby="regDialogMessage">
+            <h3 id="regDialogTitle"></h3>
+            <p id="regDialogMessage"></p>
+            <button type="button" class="btn primary" id="closeRegDialog">بستن</button>
+          </dialog>
         </div>
       </section>
       <style>
@@ -1218,12 +1222,28 @@
           opacity: 0.65;
           cursor: wait;
         }
-        #regMessage {
-          font-size: 14px;
+        .regdialog {
+          width: min(420px, calc(100% - 32px));
+          padding: 26px;
+          border: 1px solid #dcccaf;
+          border-top: 5px solid #20745c;
+          border-radius: 18px;
+          background: #fffaf1;
           color: #153c39;
+          text-align: center;
         }
-        #regMessage[data-error="true"] {
-          color: #a32940;
+        .regdialog::backdrop {
+          background: #082f3099;
+        }
+        .regdialog[data-error="true"] {
+          border-top-color: #a32940;
+        }
+        .regdialog p {
+          margin: 12px 0 20px;
+        }
+        .regdialog button {
+          background: #082f30;
+          color: #fff;
         }
         @media (max-width: 680px) {
           .reggrid {
@@ -1241,7 +1261,16 @@
             "https://script.google.com/macros/s/AKfycbwRrY-5bIXidOkepU8d1MVtHSs0O1yCSlfFK30leW1R1neYIM_kRyAwC8U4ZTglpweO/exec";
           const form = document.getElementById("yaldaForm");
           const button = document.getElementById("submitYalda");
-          const message = document.getElementById("regMessage");
+          const dialog = document.getElementById("regDialog");
+          const dialogTitle = document.getElementById("regDialogTitle");
+          const dialogMessage = document.getElementById("regDialogMessage");
+          document.getElementById("closeRegDialog").addEventListener("click", () => dialog.close());
+          const showResult = (error, title, message) => {
+            dialog.dataset.error = String(error);
+            dialogTitle.textContent = title;
+            dialogMessage.textContent = message;
+            dialog.showModal();
+          };
           const normalize = (value) =>
             String(value)
               .replace(/[۰-۹٠-٩]/g, (c) => {
@@ -1283,8 +1312,6 @@
             }
             button.disabled = true;
             button.textContent = "در حال ثبت...";
-            message.dataset.error = "false";
-            message.textContent = "در حال ثبت...";
             try {
               await fetch(SCRIPT_URL, {
                 method: "POST",
@@ -1293,12 +1320,9 @@
                 body: JSON.stringify(data),
               });
               form.reset();
-              message.textContent =
-                "اطلاعات برای ثبت ارسال شد. سپاس از همراهی شما.";
+              showResult(false, "ارسال شد", "اطلاعات برای ثبت ارسال شد. سپاس از همراهی شما.");
             } catch (error) {
-              message.dataset.error = "true";
-              message.textContent =
-                "ارسال انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.";
+              showResult(true, "ارسال ناموفق", "ارسال انجام نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.");
             } finally {
               button.disabled = false;
               button.textContent = "ثبت اطلاعات";
