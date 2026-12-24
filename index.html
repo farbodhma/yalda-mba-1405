@@ -945,8 +945,7 @@
                 <span>هزینه جشن</span><span id="party">در انتظار گزارش</span>
               </div>
               <div class="ledgerrow">
-                <span>هزینه اقلام ضروری</span
-                ><span id="clothes">در انتظار گزارش</span>
+                <span>هزینه اقلام ضروری</span><span id="clothes">در انتظار گزارش</span>
               </div>
               <div class="ledgerrow">
                 <span>ماندهٔ کل</span><span id="balance">در انتظار گزارش</span>
@@ -1331,8 +1330,8 @@
     <script>
       // مبالغ گزارش به تومان
       const CONFIG = {
-        celebration: null,
-        charity: null,
+        celebration: 800000,
+        charity: 1000000,
         party: null,
         clothes: null,
       };
@@ -1379,6 +1378,7 @@
           CONFIG.celebration + CONFIG.charity - CONFIG.party - CONFIG.clothes,
         );
       }
+
     </script>
     <!-- Noto fonts
 Copyright:
