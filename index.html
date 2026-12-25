@@ -835,7 +835,7 @@
           ><span>یلدای MBA<small>ورودی ۱۴۰۵</small></span></a
         >
         <nav class="navlinks" aria-label="ناوبری">
-          <a href="#registration">ثبت‌نام</a><a href="#plan">داستان یلدا</a
+          <a href="#registration">وضعیت ثبت‌نام</a><a href="#plan">داستان یلدا</a
           ><a href="#report">شفافیت</a
           ><a class="pill" href="#participate">مشارکت در پویش</a>
         </nav>
@@ -854,7 +854,7 @@
             </p>
             <div class="actions">
               <a class="btn primary" href="#participate">همراهی با پویش　←</a
-              ><a class="btn secondary" href="#registration">ثبت‌نام دورهمی</a>
+              ><a class="btn secondary" href="#registration">وضعیت ثبت‌نام</a>
             </div>
           </div>
           <div class="art">
@@ -968,12 +968,20 @@
       </section>
       <section id="registration" class="registration" dir="rtl" lang="fa">
         <div class="wrap">
-          <div class="sectionhead">
+          <div class="registration-closed" role="status">
+            <div class="closed-ornament" aria-hidden="true">
+              <span>✦</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="10" width="14" height="11" rx="3"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+              </svg>
+              <span>✦</span>
+            </div>
             <div class="kicker">دورهمی یلدا · MBA</div>
-            <h2>ثبت‌نام دورهمی</h2>
-            <p>برای هماهنگی بهتر جشن، لطفاً وضعیت حضورتان را مشخص کنید.</p>
+            <h2>ظرفیت تکمیل شد</h2>
+            <p>ثبت‌نام دورهمی به پایان رسیده است. از استقبال و همراهی شما سپاسگزاریم.</p>
           </div>
-          <form method="post" id="yaldaForm" class="regform">
+          <form method="post" id="yaldaForm" class="regform" hidden>
             <div class="reggrid">
               <div class="regfield">
                 <label for="fullName">نام و نام خانوادگی</label
@@ -1108,6 +1116,49 @@
         }
         .registration h2 {
           font-family: Poem, Georgia, serif;
+        }
+        .registration-closed {
+          max-width: 700px;
+          margin: 0 auto;
+          padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 36px);
+          text-align: center;
+          border: 1px solid #d6bd92;
+          border-radius: 24px;
+          background: radial-gradient(ellipse at top, #f8e8ce, transparent 70%), #fffaf1;
+          box-shadow: 0 12px 30px #082f3010;
+        }
+        .closed-ornament {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 14px;
+          margin-bottom: 12px;
+        }
+        .closed-ornament span {
+          font-size: 15px;
+          color: #b48b50;
+        }
+        .closed-ornament svg {
+          box-sizing: content-box;
+          padding: 12px;
+          border: 1px solid #d6bd92;
+          border-radius: 50%;
+          background: #fffaf1;
+          color: #082f30;
+        }
+        .registration-closed h2 {
+          font-size: clamp(30px, 5vw, 46px);
+          line-height: 1.6;
+          margin: 4px 0 8px;
+        }
+        .registration-closed p {
+          max-width: 490px;
+          margin: auto;
+          color: #465e58;
+          font-size: 15px;
+        }
+        .regform[hidden] {
+          display: none !important;
         }
         .regform {
           max-width: 860px;
@@ -1250,6 +1301,7 @@
           const SCRIPT_URL =
             "https://script.google.com/macros/s/AKfycbwRrY-5bIXidOkepU8d1MVtHSs0O1yCSlfFK30leW1R1neYIM_kRyAwC8U4ZTglpweO/exec";
           const form = document.getElementById("yaldaForm");
+          if (!form || form.hidden) return;
           const button = document.getElementById("submitYalda");
           const dialog = document.getElementById("regDialog");
           const dialogTitle = document.getElementById("regDialogTitle");
