@@ -882,44 +882,11 @@
       </section>
       <section id="participate">
         <div class="wrap">
-          <div class="sectionhead">
+          <div class="registration-closed" role="status">
             <div class="kicker">همراهی با پویش</div>
-            <h2>چطور همراه شویم؟</h2>
-            <p>
-              مشارکت مالی اختیاری است. برای جشن و تهیه اقلام ضروری کودکان دو
-              کارت جدا داریم. لطفاً پیش از واریز، نام گیرنده را در برنامهٔ بانکی
-              بررسی کنید.
-            </p>
-          </div>
-          <div class="paygrid">
-            <article class="payment">
-              <h3>برگزاری جشن</h3>
-              <p class="label">برای تأمین هزینه‌های دورهمی شب یلدا</p>
-              <div class="detail">
-                <span>صاحب کارت</span><strong>مائده عسگری</strong>
-              </div>
-              <div class="numberbox">
-                <bdi class="digits" dir="ltr">۶۲۱۹ ۸۶۱۹ ۰۸۸۵ ۶۱۷۱</bdi>
-              </div>
-              <button type="button" class="copy btn" data-purpose="جشن">
-                کپی شماره کارت جشن
-              </button>
-              <div class="status" role="status" aria-live="polite"></div>
-            </article>
-            <article class="payment">
-              <h3>تهیه اقلام ضروری کودکان</h3>
-              <p class="label">برای تهیه اقلام ضروری کودکان</p>
-              <div class="detail">
-                <span>صاحب کارت</span><strong>فربد حاجی محمد علی</strong>
-              </div>
-              <div class="numberbox">
-                <bdi class="digits" dir="ltr">۶۲۱۹ ۸۶۱۹ ۰۴۴۲ ۲۹۶۰</bdi>
-              </div>
-              <button type="button" class="copy btn" data-purpose="اقلام ضروری">
-                کپی شماره کارت اقلام ضروری
-              </button>
-              <div class="status" role="status" aria-live="polite"></div>
-            </article>
+            <h2>مهلت مشارکت به پایان رسید</h2>
+            <p>مهلت واریز برای جشن و تهیه اقلام ضروری کودکان پایان یافته است. از همراهی و حمایت شما سپاسگزاریم.</p>
+            <a class="btn secondary" href="#report">مشاهده گزارش پویش</a>
           </div>
         </div>
       </section>
@@ -938,7 +905,17 @@
               <div class="ledgerrow">
                 <span>
                   واریزی‌های جشن
-                  <a
+                  
+                </span>
+
+                <span id="celebration">۵۶٬۱۰۰٬۰۰۰ تومان</span>
+              </div>
+              <div class="ledgerrow">
+                <span>واریزی‌های تهیه اقلام ضروری</span
+                ><span id="charity">۱۰۱٬۸۰۳٬۰۰۰ تومان</span>
+              </div>
+              <div class="ledgerrow">
+                <span>هزینه جشن <a
                     href="https://docs.google.com/spreadsheets/d/1BE3aVS-5yF2oLnRh3RmYAxdZ-qbYjmrJMyjwF0Nstyg/edit?gid=0#gid=0"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -950,24 +927,14 @@
                     "
                   >
                     مشاهده گزارش
-                  </a>
-                </span>
-
-                <span id="celebration">۵۶٬۱۰۰٬۰۰۰ تومان</span>
-              </div>
-              <div class="ledgerrow">
-                <span>واریزی‌های تهیه اقلام ضروری</span
-                ><span id="charity">۱۰۱٬۸۰۳٬۰۰۰ تومان</span>
-              </div>
-              <div class="ledgerrow">
-                <span>هزینه جشن</span><span id="party">۵۶٬۱۰۰٬۰۰۰ تومان</span>
+                  </a></span><span id="party">۵۶٬۱۰۰٬۰۰۰ تومان</span>
               </div>
               <div class="ledgerrow">
                 <span>هزینه اقلام ضروری</span
-                ><span id="clothes">در انتظار گزارش</span>
+                ><span id="clothes">۱۰۱٬۸۰۳٬۰۰۰ تومان</span>
               </div>
               <div class="ledgerrow">
-                <span>ماندهٔ کل</span><span id="balance">در انتظار گزارش</span>
+                <span>ماندهٔ کل</span><span id="balance">۰ تومان</span>
               </div>
             </div>
             <div class="sharebox">
@@ -1438,8 +1405,8 @@
       const CONFIG = {
         celebration: 56100000,
         charity: 101803000,
-        party: null,
-        clothes: null,
+        party: 56100000,
+        clothes: 101803000,
       };
       async function copyText(value) {
         if (navigator.clipboard && window.isSecureContext) {
